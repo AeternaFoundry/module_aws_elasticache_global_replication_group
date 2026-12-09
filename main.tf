@@ -11,5 +11,14 @@ resource "aws_elasticache_global_replication_group" "elasticache_global_replicat
   num_node_groups                      = each.value.num_node_groups
   parameter_group_name                 = each.value.parameter_group_name
   region                               = each.value.region
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 

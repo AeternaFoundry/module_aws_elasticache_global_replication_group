@@ -13,6 +13,10 @@ Optional:
     - num_node_groups
     - parameter_group_name
     - region
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -26,6 +30,11 @@ EOT
     num_node_groups                      = optional(number)
     parameter_group_name                 = optional(string)
     region                               = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
